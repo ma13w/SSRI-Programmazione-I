@@ -8,11 +8,13 @@ void reverseEasy(char *s, char* srev){
     for (c = 0; c < length - 1; c++)
         end++;
 
-    for (c = 0; c <= length; c++){ // (c = 0; c < length+1; c++){
+    for (c = 0; c < length; c++){
         *srev = *end;
         srev++;
         end--;
     }
+
+    *srev = '\0';
 }
 
 void reverse(char * s, char * t){
@@ -20,7 +22,9 @@ void reverse(char * s, char * t){
     //Eliminare: int cont = 0;
     while(*(s+i) != '\0') i++; 
     
-    while((t[j] = s[i - 1])){
+    *(t+1) = '\0';
+    while(i > 0){
+        t[j] = s[i - 1];
         j++;
         i--;
         //Eliminare: cont++;
@@ -28,7 +32,9 @@ void reverse(char * s, char * t){
 }
 
 int main(){
-    char s1[BUFSIZ] = "Zuzzurellone", s2[BUFSIZ];
+    char s1[BUFSIZ] = "Zuzzurellone\0yyyyy";
+    float palle = 19023129381290312.12;
+    char s2[BUFSIZ] = "yyyyyyyyyyyyyyyyyyy";
 
     reverseEasy(s1, s2);
     printf("STRING: %s\n", s2);
