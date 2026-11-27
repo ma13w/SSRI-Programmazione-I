@@ -82,16 +82,16 @@ int main(){
                 break;
             case 6:
                 printf("Inserisci il nome del file da caricare: ");
-                scanf("%255s", nomeFile);
+                scanf("%255s", fileName);
 
-                carica(&head, nomeFile);
+                carica(&head, fileName);
                 break;
 
             case 7:
                 printf("Inserisci il nome del file su cui salvare: ");
-                scanf("%255s", nomeFile);
+                scanf("%255s", fileName);
 
-                salva(head, nomeFile);
+                salva(head, fileName);
                 break;
             case 8:
                 print(&head);
@@ -161,12 +161,7 @@ int rimuoviInCoda(struct Nodo **head){
     struct Nodo *current;
     
     if(*head == NULL) return -1;
-    else if((*head)->next == NULL){
-        free(*head);
-        *head = NULL;
-
-        return 0;
-    }else{
+    else{
         current = *head;
         while((current->next)->next != NULL) current = current->next;
         free(current->next);
