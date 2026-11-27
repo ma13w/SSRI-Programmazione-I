@@ -159,7 +159,7 @@ int rimuoviInTesta(struct Nodo **head){
 
 int rimuoviInCoda(struct Nodo **head){
     struct Nodo *current;
-    
+
     if(*head == NULL) return -1;
     else{
         current = *head;
@@ -217,6 +217,12 @@ int carica(struct Nodo **head, char *s){
             inserisciInTesta(atoi(line), head);
         }
     }
+
+    // METODO DUE: PIU SEMPLICE
+    // int n;
+    // while(fscanf(fptr, "%d\n", &n)==1){
+    //     inserisciInTesta(n, head);
+    // }
 
     fclose(fptr);
     return 0;
