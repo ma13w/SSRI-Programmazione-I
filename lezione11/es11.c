@@ -23,6 +23,8 @@ int inserisci(struct ArrayParole *arr, char *s, int str_len){ // se non vuole st
 }
 
 void rimuovi(struct ArrayParole *arr){
+    if(arr->counter == 0) return;
+    arr->counter--;
     free(arr->words[arr->counter]);
 }
 
@@ -32,10 +34,16 @@ int unisci(struct ArrayParole *arr1, struct ArrayParole *arr2, struct ArrayParol
     newArr->counter = 0;
 
     for(int i = 0; i < arr1->counter; i++) {
-        if(inserisci(newArr, arr1->words[i], strlen(arr1->words[i])) == -1) return -1;
+        if(inserisci(newArr, arr1->words[i], strlen(arr1->words[i])) == -1){
+            return -1;
+            cancella(newArr);
+        }
     }
     for(int i = 0; i < arr2->counter; i++) {
-        if(inserisci(newArr, arr2->words[i], strlen(arr2->words[i])) == -1) return -1;
+        if(inserisci(newArr, arr2->words[i], strlen(arr2->words[i])) == -1){
+            return -1;
+            cancella(newArr);
+        }
     }
 
 
@@ -46,6 +54,7 @@ void cancella(struct ArrayParole *arr){
     for(int i = 0; i < arr->counter; i++){
         free(arr->words[i]);
     }
+    arr->counter = 0;
 }
 
 void ribalta(struct ArrayParole *arr){
@@ -79,7 +88,7 @@ int main(){
     printf("------\n\n");
 
     struct ArrayParole newArr;
-    if(unisci(&array, &vettore, &newArr) == -1) printf("Errore!");
+    if(unisci(&array, &vettore, &newArr) == -1) printf("Errore!\n");
     for(int i = 0; i < newArr.counter; i++) printf("%s\n", newArr.words[i]);
     printf("------\n\n");
 
@@ -87,8 +96,8 @@ int main(){
     for(int i = 0; i < newArr.counter; i++) printf("%s\n", newArr.words[i]);
 
 
-    // free(&array);
-    // free(&vettore);
-    // free(&newArr);
+    cancella(&array);
+    cancella(&vettore);
+    cancella(&newArr);
     return 0;
 }
