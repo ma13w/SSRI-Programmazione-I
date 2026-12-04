@@ -6,7 +6,6 @@
 struct carta{
     int valore;
     char seme[20];
-    struct carta *next;
 };
 
 int randInt(int min, int max) {
